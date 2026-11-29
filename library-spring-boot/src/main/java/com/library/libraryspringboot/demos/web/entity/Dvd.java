@@ -6,11 +6,12 @@ public class Dvd extends LibraryItem {
 
     public Dvd(String title, int minutes) {
         super(title);
-        if ( minutes <= 0) {
+        if (minutes <= 0) {
             throw new IllegalArgumentException("时长必须大于0");
         }
         this.minutes = minutes;
     }
+
     @Override
     protected String getIdPrefix() {
         return "DV";
@@ -33,10 +34,10 @@ public class Dvd extends LibraryItem {
 
     @Override
     public String getSummary() {
-        return super.getSummary() + "|" + minutes + "分钟";
+        return super.getSummary() + " | " + minutes + "分钟";
     }
 
-    int getMinutes() {
+    public int getMinutes() {
         return minutes;
     }
 }

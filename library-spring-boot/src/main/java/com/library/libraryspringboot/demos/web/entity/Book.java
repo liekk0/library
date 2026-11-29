@@ -1,24 +1,28 @@
 package com.library.libraryspringboot.demos.web.entity;
 
+import com.library.libraryspringboot.demos.web.enums.ItemStatus;
+
 import java.time.LocalDate;
 
-public class Book extends LibraryItem implements Renewable{
-    private String author;
+public class Book extends LibraryItem implements Renewable {
+
+    private final String author;
     private String isbn;
     private int renewCount = 0;
 
     public Book(String title, String author, String isbn) {
         super(title);
-        if ( author == null || author.isBlank()) {
+        if (author == null || author.isBlank()) {
             throw new IllegalArgumentException("作者不能为空");
         }
         this.author = author.trim();
         this.isbn = isbn;
     }
 
-    public  Book(String title, String author) {
-        this(title,author,"未知");
+    public Book(String title, String author) {
+        this(title, author, "未知");
     }
+
     @Override
     protected String getIdPrefix() {
         return "BK";
@@ -41,16 +45,35 @@ public class Book extends LibraryItem implements Renewable{
 
     @Override
     public boolean renew(LocalDate today) {
-        return false;
+        if (getStatus() != ItemStatus.BORROWED) {
+            return false;
+        }
+        if (isOverdue(today)) {
+            return false;
+        }
+        if (renewCount >= MAX_RENEW_TIMES) {
+            return false;
+        }
+        setDueDate(getDueDate().plusDays(RENEW_DAYS));
+        renewCount++;
+        return true;
     }
 
     @Override
     public int getRenewCount() {
-        return 0;
+        return renewCount;
     }
 
     @Override
-    public int getRemainingRenewTimes() {
-        return Renewable.super.getRemainingRenewTimes();
+    public String getSummary() {
+        return super.getSummary() + " | 作者：" + author;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public String getIsbn() {
+        return isbn;
     }
 }

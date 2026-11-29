@@ -2,17 +2,18 @@ package com.library.libraryspringboot.demos.web.entity;
 
 import java.time.YearMonth;
 
-public class Magazine extends LibraryItem{
+public class Magazine extends LibraryItem {
 
-    private YearMonth issue; //期号
+    private YearMonth issue;
 
     public Magazine(String title, YearMonth issue) {
         super(title);
-        if (issue == null ) {
+        if (issue == null) {
             throw new IllegalArgumentException("期号不能为空");
         }
         this.issue = issue;
     }
+
     @Override
     protected String getIdPrefix() {
         return "MG";
@@ -25,7 +26,7 @@ public class Magazine extends LibraryItem{
 
     @Override
     public double getFinePerDay() {
-        return 0.5;
+        return 0.50;
     }
 
     @Override
@@ -35,7 +36,7 @@ public class Magazine extends LibraryItem{
 
     @Override
     public String getSummary() {
-        return super.getSummary() + "|" + issue;
+        return super.getSummary() + " | " + issue;
     }
 
     public YearMonth getIssue() {
