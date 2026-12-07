@@ -1,6 +1,6 @@
-package com.library.libraryspringboot.demos.web.service.impl;
+package com.library.libraryspringboot.service.impl;
 
-import com.library.libraryspringboot.demos.web.service.MagazineService;
+import com.library.libraryspringboot.service.MagazineService;
 import org.springframework.stereotype.Service;
 
 /**

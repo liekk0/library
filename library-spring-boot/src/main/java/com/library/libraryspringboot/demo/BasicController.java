@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.library.libraryspringboot.demos.web;
+package com.library.libraryspringboot.demo;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.ModelAttribute;

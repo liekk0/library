@@ -1,6 +1,4 @@
-package com.library.libraryspringboot.demos.web.entity;
-
-import com.library.libraryspringboot.demos.web.enums.ItemStatus;
+package com.library.libraryspringboot.entity;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -14,12 +12,13 @@ public abstract class LibraryItem {
     private static int magazineSeq = 0;
     private static int dvdSeq = 0;
 
-    private final String id;
+    private String id;
     private String title;
     private ItemStatus status;
     private LocalDate borrowDate;
     private LocalDate dueDate;
 
+    protected LibraryItem() {}
     protected LibraryItem(String title) {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("标题不能为空");
@@ -28,6 +27,14 @@ public abstract class LibraryItem {
         this.status = ItemStatus.AVAILABLE;
         this.id = generateId();
         totalCount++;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setBorrowDate(LocalDate borrowDate) {
+        this.borrowDate = borrowDate;
     }
 
     private String generateId() {
@@ -139,7 +146,7 @@ public abstract class LibraryItem {
         return dueDate;
     }
 
-    protected void setDueDate(LocalDate dueDate) {
+    public void setDueDate(LocalDate dueDate) {
         this.dueDate = dueDate;
     }
 

@@ -1,4 +1,4 @@
-package com.library.libraryspringboot.demos.web.enums;
+package com.library.libraryspringboot.entity;
 
 public enum ItemStatus {
     AVAILABLE("可借"),

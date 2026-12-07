@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.library.libraryspringboot.demos.web;
+package com.library.libraryspringboot.demo;
 
 /**
  * @author <a href="mailto:chenxilzx1@gmail.com">theonefx</a>

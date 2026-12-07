@@ -1,4 +1,4 @@
-package com.library.libraryspringboot.demos.web.mapper;
+package com.library.libraryspringboot.mapper;
 
 import org.apache.ibatis.annotations.Mapper;
 

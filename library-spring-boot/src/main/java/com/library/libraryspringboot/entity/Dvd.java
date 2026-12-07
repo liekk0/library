@@ -1,4 +1,4 @@
-package com.library.libraryspringboot.demos.web.entity;
+package com.library.libraryspringboot.entity;
 
 public class Dvd extends LibraryItem {
 

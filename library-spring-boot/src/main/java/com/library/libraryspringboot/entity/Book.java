@@ -1,12 +1,10 @@
-package com.library.libraryspringboot.demos.web.entity;
-
-import com.library.libraryspringboot.demos.web.enums.ItemStatus;
+package com.library.libraryspringboot.entity;
 
 import java.time.LocalDate;
 
 public class Book extends LibraryItem implements Renewable {
 
-    private final String author;
+    private String author;
     private String isbn;
     private int renewCount = 0;
 
@@ -17,6 +15,20 @@ public class Book extends LibraryItem implements Renewable {
         }
         this.author = author.trim();
         this.isbn = isbn;
+    }
+
+    public Book() {}
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
+    }
+
+    public void setRenewCount(int renewCount) {
+        this.renewCount = renewCount;
     }
 
     public Book(String title, String author) {

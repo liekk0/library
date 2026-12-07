@@ -1,4 +1,4 @@
-package com.library.libraryspringboot.demos.web.service;
+package com.library.libraryspringboot.service;
 
 /**
  * 光盘业务接口。
