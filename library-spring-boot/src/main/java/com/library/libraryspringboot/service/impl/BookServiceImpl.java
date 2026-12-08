@@ -5,6 +5,7 @@ import com.library.libraryspringboot.entity.ItemStatus;
 import com.library.libraryspringboot.mapper.BookMapper;
 import com.library.libraryspringboot.service.BookService;
 import org.springframework.stereotype.Service;
+import com.library.libraryspringboot.error.NotFoundException;
 
 import java.util.List;
 
@@ -29,7 +30,7 @@ public class BookServiceImpl implements BookService {
     @Override
     public Book get(String id) {
         Book book = bookMapper.findById(id);
-        if (book == null) throw new IllegalArgumentException("图书不存在:" + id);
+        if (book == null) throw new NotFoundException("图书不存在:" + id);
         return book;
     }
 
