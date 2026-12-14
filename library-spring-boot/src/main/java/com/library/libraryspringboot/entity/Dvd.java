@@ -4,6 +4,9 @@ public class Dvd extends LibraryItem {
 
     private int minutes;
 
+    public Dvd() {
+    }
+
     public Dvd(String title, int minutes) {
         super(title);
         if (minutes <= 0) {
@@ -39,5 +42,9 @@ public class Dvd extends LibraryItem {
 
     public int getMinutes() {
         return minutes;
+    }
+
+    public void setMinutes(int minutes) {
+        this.minutes = minutes;
     }
 }

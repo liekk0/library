@@ -4,6 +4,7 @@ import com.library.libraryspringboot.entity.Book;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
 
@@ -28,4 +29,8 @@ public interface BookMapper {
 
     @Select("SELECT COALESCE(CONCAT('BK', LPAD(MAX(CAST(SUBSTRING(id, 3) AS UNSIGNED)) + 1, 4, '0')), 'BK0001') FROM book")
     String nextId();
+
+    @Update("UPDATE book SET title=#{title}, author=#{author}, isbn=#{isbn}, status=#{status}, " +
+            "borrow_date=#{borrowDate}, due_date=#{dueDate}, renew_count=#{renewCount} WHERE id=#{id}")
+    int update(Book book);
 }

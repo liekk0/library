@@ -4,9 +4,11 @@ import com.library.libraryspringboot.entity.Book;
 import com.library.libraryspringboot.entity.ItemStatus;
 import com.library.libraryspringboot.mapper.BookMapper;
 import com.library.libraryspringboot.service.BookService;
+import com.library.libraryspringboot.vo.ReturnResultVO;
 import org.springframework.stereotype.Service;
 import com.library.libraryspringboot.error.NotFoundException;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -49,4 +51,35 @@ public class BookServiceImpl implements BookService {
         bookMapper.insert(form);
         return form;
     }
+
+    @Override
+    public Book borrow(String id) {
+        Book book = get(id);
+        book.borrow(LocalDate.now());
+        bookMapper.update(book);
+        return book;
+    }
+
+    @Override
+    public Book renew(String id) {
+        Book book = get(id);
+        if ( !book.renew(LocalDate.now())){
+            throw new IllegalArgumentException("续借失败：需已借出、未逾期且次数未用完");
+        }
+        bookMapper.update(book);
+        return book;
+    }
+
+    @Override
+    public ReturnResultVO giveBack(String id) {
+        Book book = get(id);
+        LocalDate today = LocalDate.now();
+        long overdueDays = book.getOverdueDays(today);
+        double fine = book.giveBack(today);
+        book.setRenewCount(0);
+        bookMapper.update(book);
+
+        return new ReturnResultVO(book.getId(), book.getTitle(), overdueDays, fine);
+    }
+
 }
